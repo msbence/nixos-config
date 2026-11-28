@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 let
@@ -30,6 +31,10 @@ in
       "127.0.0.1" = [ "${config.systemOptions.hostname}" ];
     };
   };
+
+  environment.systemPackages = [ pkgs.iw ];
+
+  hardware.wirelessRegulatoryDatabase = true;
 
   sops.secrets = lib.mkIf config.systemOptions.enableNetworkManager vpnSecrets;
 

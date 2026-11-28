@@ -63,6 +63,7 @@
         packages =
           with pkgs;
           [
+            kitty
             devenv
             awscli2
             ssm-session-manager-plugin
